@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week-end du 6-8 novembre — on vote</title>
+<meta name="description" content="Quatre maisons pour le week-end du 6 au 8 novembre 2026. Regarde, vote, envoie ton bulletin.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,600;6..96,700&family=Karla:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap">
+<style>
+  :root{
+    --ground:#150F1B;
+    --surface:#1F1729;
+    --surface-2:#291F35;
+    --line:#382C46;
+    --ink:#F4E8D9;
+    --ink-2:#D3C4BA;
+    --muted:#9C8CAA;
+    --pumpkin:#EC7A2C;
+    --pumpkin-dim:#8A4517;
+    --moss:#93B857;
+    --amber:#DDA71E;
+    --blood:#C0483A;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--ground);
+    color:var(--ink);
+    font-family:"Karla", system-ui, -apple-system, sans-serif;
+    font-size:17px;line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:0 22px 110px}
+
+  /* ---------- masthead ---------- */
+  .masthead{
+    position:relative;padding:78px 0 44px;text-align:center;
+    border-bottom:1px solid var(--line);overflow:hidden;
+  }
+  .masthead::before{
+    content:"";position:absolute;left:50%;top:-90px;width:620px;height:420px;
+    transform:translateX(-50%);pointer-events:none;
+    background:radial-gradient(ellipse at center, rgba(236,122,44,.20) 0%, rgba(236,122,44,.07) 38%, rgba(236,122,44,0) 70%);
+  }
+  .masthead > *{position:relative}
+  .lantern{display:block;margin:0 auto 26px}
+  .kicker{
+    font-family:"Space Mono", ui-monospace, monospace;
+    font-size:12px;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--pumpkin);margin:0 0 16px;
+  }
+  h1{
+    font-family:"Bodoni Moda", Didot, Georgia, serif;
+    font-weight:700;font-size:clamp(40px,8vw,74px);line-height:1;
+    letter-spacing:-.01em;margin:0 0 8px;text-wrap:balance;
+  }
+  h1 em{font-style:italic;color:var(--pumpkin)}
+  .dateline{
+    font-family:"Space Mono", monospace;font-size:14px;letter-spacing:.1em;
+    color:var(--ink-2);margin:0 0 26px;
+  }
+  .intro{
+    max-width:56ch;margin:0 auto;color:var(--ink-2);font-size:17px;
+  }
+
+  /* ---------- formats ---------- */
+  .formats{
+    display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    margin-top:34px;
+  }
+  .format{
+    background:var(--surface);border:1px solid var(--line);border-radius:2px;
+    padding:18px 20px;text-align:left;
+  }
+  .format h3{
+    font-family:"Space Mono", monospace;font-size:11px;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--pumpkin);margin:0 0 8px;font-weight:700;
+  }
+  .format p{margin:0;font-size:15px;color:var(--ink-2)}
+  .format b{color:var(--ink)}
+
+  /* ---------- sections ---------- */
+  section{padding-top:56px}
+  h2{
+    font-family:"Bodoni Moda", Georgia, serif;font-weight:600;
+    font-size:30px;line-height:1.15;margin:0 0 8px;text-wrap:balance;
+  }
+  .sec-note{color:var(--muted);font-size:15px;margin:0 0 26px;max-width:58ch}
+
+  /* ---------- house cards ---------- */
+  .houses{display:flex;flex-direction:column;gap:26px}
+  .house{
+    background:var(--surface);border:1px solid var(--line);border-radius:2px;
+    overflow:hidden;
+  }
+  .house-head{padding:26px 26px 20px;border-bottom:1px solid var(--line)}
+  .house-num{
+    font-family:"Space Mono", monospace;font-size:12px;letter-spacing:.18em;
+    color:var(--pumpkin);display:block;margin-bottom:8px;
+  }
+  .house-head h3{
+    font-family:"Bodoni Moda", Georgia, serif;font-weight:600;
+    font-size:29px;line-height:1.1;margin:0 0 6px;
+  }
+  .house-head .loc{
+    font-family:"Space Mono", monospace;font-size:13px;color:var(--muted);
+    letter-spacing:.04em;
+  }
+
+  .prices{
+    display:grid;gap:1px;background:var(--line);
+    grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  }
+  .price-cell{background:var(--surface-2);padding:16px 20px}
+  .price-cell dt{
+    font-family:"Space Mono", monospace;font-size:10px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--muted);margin:0 0 6px;
+  }
+  .price-cell dd{
+    margin:0;font-family:"Bodoni Moda", Georgia, serif;font-size:26px;font-weight:600;
+    font-variant-numeric:tabular-nums;line-height:1;
+  }
+  .price-cell.total dd{color:var(--pumpkin)}
+  .price-cell small{
+    display:block;font-family:"Karla",sans-serif;font-size:12px;
+    color:var(--muted);margin-top:5px;font-weight:400;
+  }
+
+  .blocks{padding:6px 26px 22px}
+  .block{padding:18px 0;border-bottom:1px solid var(--line)}
+  .block:last-child{border-bottom:none}
+  .block h4{
+    font-family:"Space Mono", monospace;font-size:11px;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--pumpkin);margin:0 0 10px;font-weight:700;
+  }
+  .block p{margin:0 0 8px;font-size:16px;color:var(--ink-2)}
+  .block p:last-child{margin-bottom:0}
+  .block b{color:var(--ink);font-weight:600}
+  .block a{color:var(--pumpkin)}
+  .flagnote{
+    display:inline-block;margin-top:10px;padding:6px 11px;border-radius:2px;
+    background:rgba(221,167,30,.12);border:1px solid rgba(221,167,30,.35);
+    color:var(--amber);font-size:14px;
+  }
+  .link-row{padding:0 26px 24px}
+  .link-row a{
+    font-family:"Space Mono", monospace;font-size:13px;letter-spacing:.05em;
+    color:var(--pumpkin);text-decoration:none;border-bottom:1px solid var(--pumpkin-dim);
+  }
+  .link-row a:hover,.link-row a:focus-visible{border-bottom-color:var(--pumpkin)}
+
+  /* ---------- vote ---------- */
+  .vote{
+    padding:20px 26px 26px;background:var(--surface-2);border-top:1px solid var(--line);
+  }
+  .vote-label{
+    font-family:"Space Mono", monospace;font-size:11px;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--muted);margin:0 0 12px;
+  }
+  .vote-btns{display:flex;flex-wrap:wrap;gap:10px}
+  .vbtn{
+    display:inline-flex;align-items:center;gap:9px;
+    font-family:"Karla",sans-serif;font-size:16px;font-weight:600;
+    padding:11px 18px;border-radius:2px;cursor:pointer;
+    background:transparent;color:var(--ink-2);
+    border:1px solid var(--line);
+    transition:background .15s, border-color .15s, color .15s;
+  }
+  .vbtn:hover{border-color:var(--muted);color:var(--ink)}
+  .vbtn:focus-visible{outline:2px solid var(--pumpkin);outline-offset:2px}
+  .vbtn svg{flex:none}
+  .vbtn[aria-pressed="true"]{color:var(--ground);font-weight:700}
+  .vbtn.oui[aria-pressed="true"]{background:var(--moss);border-color:var(--moss)}
+  .vbtn.bof[aria-pressed="true"]{background:var(--amber);border-color:var(--amber)}
+  .vbtn.non[aria-pressed="true"]{background:var(--blood);border-color:var(--blood);color:var(--ink)}
+
+  /* ---------- ranking ---------- */
+  .rank-group{margin-bottom:26px}
+  .rank-group h3{
+    font-family:"Space Mono", monospace;font-size:11px;letter-spacing:.16em;
+    text-transform:uppercase;margin:0 0 12px;font-weight:700;
+  }
+  .rank-group.oui h3{color:var(--moss)}
+  .rank-group.bof h3{color:var(--amber)}
+  ol.ranked{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+  ol.ranked li{
+    display:flex;align-items:center;gap:14px;
+    background:var(--surface);border:1px solid var(--line);border-radius:2px;
+    padding:12px 14px;
+  }
+  ol.ranked .pos{
+    font-family:"Bodoni Moda", Georgia, serif;font-size:22px;font-weight:700;
+    color:var(--pumpkin);min-width:26px;text-align:center;font-variant-numeric:tabular-nums;
+  }
+  ol.ranked .who{flex:1;font-size:16px;font-weight:600}
+  ol.ranked .moves{display:flex;gap:6px}
+  .move{
+    background:transparent;border:1px solid var(--line);color:var(--ink-2);
+    width:34px;height:34px;border-radius:2px;cursor:pointer;font-size:15px;line-height:1;
+  }
+  .move:hover{border-color:var(--pumpkin);color:var(--pumpkin)}
+  .move:focus-visible{outline:2px solid var(--pumpkin);outline-offset:2px}
+  .move[disabled]{opacity:.3;cursor:not-allowed}
+  .empty{color:var(--muted);font-size:15px;font-style:italic;margin:0}
+
+  /* ---------- final ---------- */
+  .final{
+    background:var(--surface);border:1px solid var(--line);border-radius:2px;padding:26px;
+  }
+  .field{margin-bottom:24px}
+  .field:last-child{margin-bottom:0}
+  .field > label, .field > .q{
+    display:block;font-family:"Karla",sans-serif;font-size:17px;font-weight:600;
+    margin:0 0 12px;color:var(--ink);
+  }
+  input[type=text]{
+    width:100%;padding:12px 14px;border-radius:2px;font-size:16px;
+    background:var(--ground);border:1px solid var(--line);color:var(--ink);
+    font-family:"Karla",sans-serif;
+  }
+  input[type=text]:focus{outline:2px solid var(--pumpkin);outline-offset:1px;border-color:var(--pumpkin)}
+  input[type=text]::placeholder{color:var(--muted)}
+  .choices{display:flex;flex-wrap:wrap;gap:10px}
+  .choice{
+    font-family:"Karla",sans-serif;font-size:16px;padding:11px 18px;border-radius:2px;
+    background:transparent;border:1px solid var(--line);color:var(--ink-2);cursor:pointer;
+  }
+  .choice:hover{border-color:var(--muted);color:var(--ink)}
+  .choice:focus-visible{outline:2px solid var(--pumpkin);outline-offset:2px}
+  .choice[aria-pressed="true"]{background:var(--pumpkin);border-color:var(--pumpkin);color:var(--ground);font-weight:700}
+  .subq{margin-top:16px}
+  .subq[hidden]{display:none}
+
+  /* ---------- output ---------- */
+  .out-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:26px}
+  .cta{
+    font-family:"Karla",sans-serif;font-size:17px;font-weight:700;
+    padding:15px 26px;border-radius:2px;cursor:pointer;
+    background:var(--pumpkin);border:1px solid var(--pumpkin);color:var(--ground);
+  }
+  .cta:hover{background:#F58C40;border-color:#F58C40}
+  .cta:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+  .cta.ghost{background:transparent;color:var(--pumpkin);border-color:var(--pumpkin-dim);font-weight:600}
+  .cta.ghost:hover{background:transparent;border-color:var(--pumpkin);color:var(--pumpkin)}
+  .copied{font-size:15px;color:var(--moss);font-weight:600}
+  .copied[hidden]{display:none}
+  .ballot{
+    margin-top:20px;background:var(--ground);border:1px solid var(--line);border-radius:2px;
+    padding:18px;font-family:"Space Mono", monospace;font-size:13.5px;line-height:1.7;
+    white-space:pre-wrap;color:var(--ink-2);overflow-x:auto;
+  }
+
+  footer{
+    margin-top:64px;padding-top:24px;border-top:1px solid var(--line);
+    font-size:13.5px;color:var(--muted);
+  }
+  footer a{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <svg class="lantern" width="46" height="56" viewBox="0 0 46 56" fill="none" aria-hidden="true">
+      <path d="M23 3c0 5-4 6-4 10a4 4 0 0 0 8 0c0-4-4-5-4-10Z" fill="#EC7A2C"/>
+      <rect x="9" y="17" width="28" height="34" rx="3" stroke="#EC7A2C" stroke-width="1.6"/>
+      <path d="M9 24h28M9 44h28" stroke="#EC7A2C" stroke-width="1.2" opacity=".5"/>
+      <circle cx="23" cy="34" r="5" fill="#EC7A2C" opacity=".85"/>
+      <path d="M17 51v3M29 51v3" stroke="#EC7A2C" stroke-width="1.6"/>
+    </svg>
+    <p class="kicker">Un week-end · quatre maisons · un vote</p>
+    <h1>Novembre, <em>au coin du feu</em></h1>
+    <p class="dateline">VENDREDI 6 → DIMANCHE 8 NOVEMBRE 2026 · 2 NUITS</p>
+    <p class="intro">Quatre maisons disponibles sur ces dates. Lis, vote Oui / Bof / Non, classe celles que tu retiens, puis copie ton bulletin et colle-le dans le groupe.</p>
+
+    <div class="formats">
+      <div class="format">
+        <h3>Format court</h3>
+        <p><b>3 adultes + 3 enfants</b> — 6 personnes. Toutes les maisons passent largement.</p>
+      </div>
+      <div class="format">
+        <h3>Format complet</h3>
+        <p><b>5 adultes + 5 enfants</b> — 10 personnes. Toutes les maisons l'acceptent aussi, mais avec des nuances signalées sur chaque fiche.</p>
+      </div>
+      <div class="format">
+        <h3>Le prix ne bouge pas</h3>
+        <p>Vérifié : le tarif est le <b>même à 6 qu'à 10</b>. Plus on est nombreux, moins ça coûte par personne.</p>
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <h2>Les maisons</h2>
+    <p class="sec-note">Rangées de la moins chère à la plus chère. Les prix sont pour la maison entière, les deux nuits, frais et taxes compris sauf mention contraire.</p>
+
+    <div class="houses" id="houses">
+
+      <!-- 1 -->
+      <article class="house" data-id="andelle" data-name="La Closerie de l'Andelle">
+        <div class="house-head">
+          <span class="house-num">MAISON 01</span>
+          <h3>La Closerie de l'Andelle</h3>
+          <span class="loc">Croisy-sur-Andelle (76) · vallée de l'Andelle</span>
+        </div>
+        <dl class="prices">
+          <div class="price-cell total"><dt>Total 2 nuits</dt><dd>917 €</dd><small>frais et taxes compris</small></div>
+          <div class="price-cell"><dt>Si 3 adultes</dt><dd>306 €</dd><small>par adulte</small></div>
+          <div class="price-cell"><dt>Si 5 adultes</dt><dd>183 €</dd><small>par adulte</small></div>
+        </dl>
+        <div class="blocks">
+          <div class="block">
+            <h4>Le setup</h4>
+            <p><b>5 chambres, 6 lits, 3 salles de bain et 3 WC séparés.</b> Trois chambres en lit 160, une chambre à deux lits simples, une chambre en grand lit.</p>
+            <p>Capacité maximale annoncée : 10 personnes.</p>
+            <p class="flagnote">À 10, c'est la limite exacte de la maison : six lits pour dix, donc tous les lits doubles sont partagés.</p>
+          </div>
+          <div class="block">
+            <h4>Les distances</h4>
+            <p><b>1 h 20 depuis Eaubonne</b>, environ 1 h 30 depuis le 17<sup>e</sup>/18<sup>e</sup>, par l'A15 puis la N14 via Gisors. Entre Lyons-la-Forêt et Rouen.</p>
+            <p>Train : Gaillon-Aubevoye ou Rouen, puis 25 minutes de voiture.</p>
+          </div>
+          <div class="block">
+            <h4>Les équipements</h4>
+            <p><b>Bain nordique chauffé au bois</b>, avec jets de massage, utilisable toute l'année. <b>Cheminée ouverte sur les deux salons</b>, bois fourni.</p>
+            <p>Maison du XVIII<sup>e</sup> rénovée. Terrain de 3 000 m² face à la forêt, rivière au fond du jardin. Salle de jeux avec baby-foot, ping-pong, grande terrasse.</p>
+            <p>Noté 5,0 sur 45 avis.</p>
+          </div>
+        </div>
+        <div class="link-row"><a href="https://www.airbnb.fr/rooms/1185698317150638785?check_in=2026-11-06&check_out=2026-11-08&adults=5&children=5" target="_blank" rel="noopener">Voir les photos et l'annonce →</a></div>
+        <div class="vote">
+          <p class="vote-label">Ton vote</p>
+          <div class="vote-btns" role="group" aria-label="Vote pour La Closerie de l'Andelle"></div>
+        </div>
+      </article>
+
+      <!-- 2 -->
+      <article class="house" data-id="broquiers" data-name="Maison de Broquiers">
+        <div class="house-head">
+          <span class="house-num">MAISON 02</span>
+          <h3>La maison de Broquiers</h3>
+          <span class="loc">Broquiers (60) · Pays de Bray</span>
+        </div>
+        <dl class="prices">
+          <div class="price-cell total"><dt>Total 2 nuits</dt><dd>≈ 930 €</dd><small>hors ménage et taxe</small></div>
+          <div class="price-cell"><dt>Si 3 adultes</dt><dd>≈ 310 €</dd><small>par adulte</small></div>
+          <div class="price-cell"><dt>Si 5 adultes</dt><dd>≈ 186 €</dd><small>par adulte</small></div>
+        </dl>
+        <div class="blocks">
+          <div class="block">
+            <h4>Le setup</h4>
+            <p><b>5 chambres, 3 salles de bain, 250 m².</b> Jusqu'à 10 personnes dans la maison principale.</p>
+            <p class="flagnote">Le détail des lits par chambre n'est publié nulle part, et le calendrier n'est pas consultable en ligne : la disponibilité et le prix ferme restent à confirmer auprès du propriétaire.</p>
+          </div>
+          <div class="block">
+            <h4>Les distances</h4>
+            <p><b>1 h 20 à 1 h 30</b> par l'A16 puis la N31, vers Formerie et Gerberoy.</p>
+            <p>Train : gare d'Abancourt à 20 minutes, mais desserte peu fréquente — voiture recommandée.</p>
+          </div>
+          <div class="block">
+            <h4>Les équipements</h4>
+            <p><b>Piscine intérieure chauffée, jacuzzi et sauna</b> — les trois utilisables en novembre. C'est la seule maison de la sélection à les cumuler.</p>
+            <p><b>Cheminée en pierre</b> dans un salon cathédrale à poutres. Grand parc arboré clos avec aire de jeux pour les enfants.</p>
+            <p>Noté 9,4 sur 10 sur 56 avis. Le propriétaire n'accepte ni fêtes ni musique forte.</p>
+          </div>
+        </div>
+        <div class="link-row"><a href="https://www.abritel.fr/location-vacances/p6643733a" target="_blank" rel="noopener">Voir les photos et l'annonce →</a></div>
+        <div class="vote">
+          <p class="vote-label">Ton vote</p>
+          <div class="vote-btns" role="group" aria-label="Vote pour la maison de Broquiers"></div>
+        </div>
+      </article>
+
+      <!-- 3 -->
+      <article class="house" data-id="villiers" data-name="Campagne et bien-être, Villiers-sous-Grez">
+        <div class="house-head">
+          <span class="house-num">MAISON 03</span>
+          <h3>Campagne et bien-être</h3>
+          <span class="loc">Villiers-sous-Grez (77) · forêt de Fontainebleau</span>
+        </div>
+        <dl class="prices">
+          <div class="price-cell total"><dt>Total 2 nuits</dt><dd>1 013 €</dd><small>frais et taxes compris</small></div>
+          <div class="price-cell"><dt>Si 3 adultes</dt><dd>338 €</dd><small>par adulte</small></div>
+          <div class="price-cell"><dt>Si 5 adultes</dt><dd>203 €</dd><small>par adulte</small></div>
+        </dl>
+        <div class="blocks">
+          <div class="block">
+            <h4>Le setup</h4>
+            <p><b>5 chambres, 7 lits, 2 salles de bain.</b> Au rez-de-chaussée, trois chambres en lit double. Au premier, une chambre lit double avec un lit simple. Au rez-de-jardin, une chambre lit double avec un lit simple.</p>
+            <p>Deux lits parapluie disponibles. Capacité maximale : 12 personnes.</p>
+            <p class="flagnote">À 10, le couchage passe bien — mais deux salles de bain pour dix, ça se sentira le dimanche matin.</p>
+          </div>
+          <div class="block">
+            <h4>Les distances</h4>
+            <p><b>1 h 10 depuis le 17<sup>e</sup>/18<sup>e</sup></b>, environ 1 h 30 depuis Eaubonne. Lisière sud de la forêt de Fontainebleau.</p>
+            <p>Train : <b>gare de Bourron-Marlotte–Grez à 7 minutes de voiture</b> (Transilien R) — de loin la meilleure desserte de la sélection.</p>
+          </div>
+          <div class="block">
+            <h4>Les équipements</h4>
+            <p><b>Sauna infrarouge intérieur</b> au rez-de-jardin, avec salle de sport. <b>Poêle à bois</b> au séjour.</p>
+            <p>Terrain clos de 5 000 m², ping-pong, trampoline. La piscine est chauffée de mai à mi-septembre : elle sera fermée en novembre.</p>
+            <p>Noté 4,82 sur 5. Maison sélectionnée par la collection Idylliq.</p>
+          </div>
+        </div>
+        <div class="link-row"><a href="https://www.airbnb.fr/rooms/54347644?check_in=2026-11-06&check_out=2026-11-08&adults=5&children=5" target="_blank" rel="noopener">Voir les photos et l'annonce →</a></div>
+        <div class="vote">
+          <p class="vote-label">Ton vote</p>
+          <div class="vote-btns" role="group" aria-label="Vote pour Campagne et bien-être"></div>
+        </div>
+      </article>
+
+      <!-- 4 -->
+      <article class="house" data-id="bergerie" data-name="La Bergerie du Vexin">
+        <div class="house-head">
+          <span class="house-num">MAISON 04</span>
+          <h3>La Bergerie du Vexin</h3>
+          <span class="loc">Vexin-sur-Epte (27) · Vexin normand</span>
+        </div>
+        <dl class="prices">
+          <div class="price-cell total"><dt>Total 2 nuits</dt><dd>1 593 €</dd><small>frais et taxes compris</small></div>
+          <div class="price-cell"><dt>Si 3 adultes</dt><dd>531 €</dd><small>par adulte</small></div>
+          <div class="price-cell"><dt>Si 5 adultes</dt><dd>319 €</dd><small>par adulte</small></div>
+        </dl>
+        <div class="blocks">
+          <div class="block">
+            <h4>Le setup</h4>
+            <p><b>7 chambres, 8 lits, 4 salles de bain.</b> Un lit de 2 m sur 2, quatre lits king, deux lits doubles.</p>
+            <p>Capacité maximale : 14 personnes — la plus grande de la sélection.</p>
+            <p class="flagnote">Aucun lit simple dans la maison : les enfants dormiront dans des lits doubles.</p>
+          </div>
+          <div class="block">
+            <h4>Les distances</h4>
+            <p><b>1 h 05</b>, Vexin normand, entre Gisors et Vernon. La plus proche de la sélection depuis le nord de Paris.</p>
+            <p>Train : gare de Vernon-Giverny à 21 km, ligne Saint-Lazare, 45 minutes depuis Paris — puis taxi.</p>
+          </div>
+          <div class="block">
+            <h4>Les équipements</h4>
+            <p><b>Bain nordique.</b> <b>Cheminée fonctionnelle dans chaque salon</b>, et il y en a plusieurs. Billard, bibliothèque, grands salons, jardin clos.</p>
+            <p>Bergerie en pierre restaurée, beaux volumes. La piscine chauffée est saisonnière : fermée en novembre.</p>
+            <p>Noté 4,83 sur 5. Maison de la collection Idylliq.</p>
+          </div>
+        </div>
+        <div class="link-row"><a href="https://www.airbnb.fr/rooms/1176580802629774233?check_in=2026-11-06&check_out=2026-11-08&adults=5&children=5" target="_blank" rel="noopener">Voir les photos et l'annonce →</a></div>
+        <div class="vote">
+          <p class="vote-label">Ton vote</p>
+          <div class="vote-btns" role="group" aria-label="Vote pour La Bergerie du Vexin"></div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section>
+    <h2>Ton classement</h2>
+    <p class="sec-note">Il se remplit tout seul avec ce que tu as voté. Range de la préférée à la moins préférée avec les flèches.</p>
+
+    <div class="rank-group oui">
+      <h3>Tes Oui</h3>
+      <ol class="ranked" id="rank-oui"></ol>
+      <p class="empty" id="empty-oui">Aucun Oui pour l'instant.</p>
+    </div>
+
+    <div class="rank-group bof">
+      <h3>Tes Bof</h3>
+      <ol class="ranked" id="rank-bof"></ol>
+      <p class="empty" id="empty-bof">Aucun Bof pour l'instant.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>La question qui compte</h2>
+    <p class="sec-note">C'est elle qui nous dit s'il faut chercher ailleurs.</p>
+
+    <div class="final">
+      <div class="field">
+        <label for="voter">Ton prénom</label>
+        <input type="text" id="voter" placeholder="Pour qu'on sache qui a voté" autocomplete="given-name">
+      </div>
+
+      <div class="field">
+        <span class="q">En regardant cette sélection, tu dirais plutôt&nbsp;:</span>
+        <div class="choices" role="group" aria-label="Ressenti général">
+          <button type="button" class="choice" data-mood="hate">Ça me donne hâte d'y être</button>
+          <button type="button" class="choice" data-mood="pasideal">Pas idéal</button>
+        </div>
+        <div class="subq" id="reason-wrap" hidden>
+          <span class="q" style="margin-top:18px">Pourquoi pas idéal&nbsp;?</span>
+          <div class="choices" role="group" aria-label="Raison">
+            <button type="button" class="choice" data-reason="Trop cher">Trop cher</button>
+            <button type="button" class="choice" data-reason="Trop loin">Trop loin</button>
+            <button type="button" class="choice" data-reason="Pas assez bien">Pas assez bien</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="comment">Un mot à ajouter (facultatif)</label>
+        <input type="text" id="comment" placeholder="Une remarque, une condition, une idée">
+      </div>
+
+      <div class="field">
+        <span class="q">Et sur le format&nbsp;:</span>
+        <div class="choices" role="group" aria-label="Format du groupe">
+          <button type="button" class="choice" data-format="3 adultes + 3 enfants">On part à 3 adultes</button>
+          <button type="button" class="choice" data-format="5 adultes + 5 enfants">On part à 5 adultes</button>
+          <button type="button" class="choice" data-format="Peu importe">Peu importe</button>
+        </div>
+      </div>
+
+      <div class="out-actions">
+        <button type="button" class="cta" id="send">Envoyer mon vote</button>
+        <button type="button" class="cta ghost" id="copy">Copier le texte</button>
+        <span class="copied" id="copied" hidden>Copié</span>
+      </div>
+      <p class="sec-note" style="margin:14px 0 0">« Envoyer mon vote » ouvre le formulaire déjà pré-rempli : il ne reste qu'à valider.</p>
+
+      <div class="ballot" id="ballot" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <footer>
+    Prix et disponibilités relevés le 27 août 2026 pour le vendredi 6 → dimanche 8 novembre 2026, maison entière. Le tarif est identique de 6 à 10 personnes sur les trois maisons vérifiables. Broquiers : tarif de base constaté, disponibilité à confirmer auprès du propriétaire.
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var CHOICES = [
+    { key: "oui", label: "Oui !", cls: "oui", color: "#93B857" },
+    { key: "bof", label: "Bof",   cls: "bof", color: "#DDA71E" },
+    { key: "non", label: "Non",   cls: "non", color: "#C0483A" }
+  ];
+
+  // state lives in memory only — nothing is stored or sent anywhere
+  var state = { votes: {}, order: { oui: [], bof: [] }, mood: null, reason: null, format: null };
+
+  var houses = [].slice.call(document.querySelectorAll(".house"));
+  var names = {};
+  houses.forEach(function (h) { names[h.dataset.id] = h.dataset.name; });
+
+  function flagSvg(color, hollow) {
+    return '<svg width="15" height="17" viewBox="0 0 15 17" aria-hidden="true">' +
+      '<path d="M2 1v15" stroke="' + (hollow ? "currentColor" : "#150F1B") + '" stroke-width="1.6" stroke-linecap="round"/>' +
+      '<path d="M3 2h9l-2.6 3.2L12 8.4H3Z" fill="' + (hollow ? color : "#150F1B") + '"/></svg>';
+  }
+
+  function buildButtons(house) {
+    var box = house.querySelector(".vote-btns");
+    CHOICES.forEach(function (c) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "vbtn " + c.cls;
+      b.setAttribute("aria-pressed", "false");
+      b.dataset.choice = c.key;
+      b.innerHTML = (c.key === "non" ? "" : flagSvg(c.color, true)) + "<span>" + c.label + "</span>";
+      b.addEventListener("click", function () { cast(house.dataset.id, c.key, box); });
+      box.appendChild(b);
+    });
+  }
+
+  function cast(id, choice, box) {
+    var previous = state.votes[id];
+    if (previous === choice) {
+      delete state.votes[id];
+    } else {
+      state.votes[id] = choice;
+    }
+    [].forEach.call(box.querySelectorAll(".vbtn"), function (btn) {
+      var on = state.votes[id] === btn.dataset.choice;
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+      var c = CHOICES.filter(function (x) { return x.key === btn.dataset.choice; })[0];
+      btn.innerHTML = (btn.dataset.choice === "non" ? "" : flagSvg(c.color, !on)) + "<span>" + c.label + "</span>";
+    });
+    syncOrder();
+    renderRanks();
+    renderBallot();
+  }
+
+  function syncOrder() {
+    ["oui", "bof"].forEach(function (bucket) {
+      var wanted = Object.keys(state.votes).filter(function (id) { return state.votes[id] === bucket; });
+      state.order[bucket] = state.order[bucket].filter(function (id) { return wanted.indexOf(id) !== -1; });
+      wanted.forEach(function (id) {
+        if (state.order[bucket].indexOf(id) === -1) state.order[bucket].push(id);
+      });
+    });
+  }
+
+  function renderRanks() {
+    ["oui", "bof"].forEach(function (bucket) {
+      var ol = document.getElementById("rank-" + bucket);
+      var empty = document.getElementById("empty-" + bucket);
+      ol.innerHTML = "";
+      var list = state.order[bucket];
+      empty.hidden = list.length > 0;
+      list.forEach(function (id, i) {
+        var li = document.createElement("li");
+        var pos = document.createElement("span");
+        pos.className = "pos";
+        pos.textContent = i + 1;
+        var who = document.createElement("span");
+        who.className = "who";
+        who.textContent = names[id];
+        var moves = document.createElement("span");
+        moves.className = "moves";
+        moves.appendChild(moveBtn("↑", "Monter " + names[id], i === 0, function () { swap(bucket, i, i - 1); }));
+        moves.appendChild(moveBtn("↓", "Descendre " + names[id], i === list.length - 1, function () { swap(bucket, i, i + 1); }));
+        li.appendChild(pos); li.appendChild(who); li.appendChild(moves);
+        ol.appendChild(li);
+      });
+    });
+  }
+
+  function moveBtn(glyph, label, disabled, fn) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "move";
+    b.textContent = glyph;
+    b.setAttribute("aria-label", label);
+    if (disabled) b.disabled = true;
+    b.addEventListener("click", fn);
+    return b;
+  }
+
+  function swap(bucket, a, b) {
+    var arr = state.order[bucket];
+    var tmp = arr[a]; arr[a] = arr[b]; arr[b] = tmp;
+    renderRanks();
+    renderBallot();
+  }
+
+  // final questions
+  [].forEach.call(document.querySelectorAll(".choice"), function (btn) {
+    btn.setAttribute("aria-pressed", "false");
+    btn.addEventListener("click", function () {
+      var group = btn.dataset.mood ? "mood" : btn.dataset.reason ? "reason" : "format";
+      var value = btn.dataset.mood || btn.dataset.reason || btn.dataset.format;
+      var siblings = btn.parentElement.querySelectorAll(".choice");
+      var already = state[group] === value;
+      [].forEach.call(siblings, function (s) { s.setAttribute("aria-pressed", "false"); });
+      state[group] = already ? null : value;
+      if (!already) btn.setAttribute("aria-pressed", "true");
+      if (group === "mood") {
+        var wrap = document.getElementById("reason-wrap");
+        wrap.hidden = state.mood !== "pasideal";
+        if (wrap.hidden) {
+          state.reason = null;
+          [].forEach.call(wrap.querySelectorAll(".choice"), function (s) { s.setAttribute("aria-pressed", "false"); });
+        }
+      }
+      renderBallot();
+    });
+  });
+
+  document.getElementById("voter").addEventListener("input", renderBallot);
+  document.getElementById("comment").addEventListener("input", renderBallot);
+
+  function renderBallot() {
+    var who = document.getElementById("voter").value.trim();
+    var comment = document.getElementById("comment").value.trim();
+    var lines = [];
+    lines.push("WEEK-END 6-8 NOVEMBRE — bulletin" + (who ? " de " + who : ""));
+    lines.push("");
+
+    if (state.order.oui.length) {
+      lines.push("OUI :");
+      state.order.oui.forEach(function (id, i) { lines.push("  " + (i + 1) + ". " + names[id]); });
+    }
+    if (state.order.bof.length) {
+      if (state.order.oui.length) lines.push("");
+      lines.push("BOF :");
+      state.order.bof.forEach(function (id, i) { lines.push("  " + (i + 1) + ". " + names[id]); });
+    }
+    var nons = Object.keys(state.votes).filter(function (id) { return state.votes[id] === "non"; });
+    if (nons.length) {
+      lines.push("");
+      lines.push("NON : " + nons.map(function (id) { return names[id]; }).join(", "));
+    }
+    if (!state.order.oui.length && !state.order.bof.length && !nons.length) {
+      lines.push("(aucun vote pour l'instant)");
+    }
+
+    if (state.mood) {
+      lines.push("");
+      lines.push(state.mood === "hate"
+        ? "Ressenti : ça me donne hâte d'y être"
+        : "Ressenti : pas idéal" + (state.reason ? " — " + state.reason.toLowerCase() : ""));
+    }
+    if (state.format) {
+      lines.push("Format : " + state.format);
+    }
+    if (comment) {
+      lines.push("");
+      lines.push("Note : " + comment);
+    }
+
+    document.getElementById("ballot").textContent = lines.join("\n");
+  }
+
+  document.getElementById("copy").addEventListener("click", function () {
+    var text = document.getElementById("ballot").textContent;
+    var done = document.getElementById("copied");
+    function ok() { done.hidden = false; setTimeout(function () { done.hidden = true; }, 3200); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(ok, fallback);
+    } else {
+      fallback();
+    }
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); ok(); } catch (e) { /* laisser l'utilisateur copier à la main */ }
+      document.body.removeChild(ta);
+    }
+  });
+
+  // --- envoi vers le Google Form (pré-remplissage par URL) ---
+  var FORM = "https://docs.google.com/forms/d/e/1FAIpQLSdXwtUlFaYrPAJAdVdoz1yugrSnIuz8lb8CrBcvYHKlPq8Zsw/viewform";
+  var ENTRY = { prenom: "entry.635610391", votes: "entry.899860143", resume: "entry.870867956" };
+
+  function champVotes() {
+    return houses.map(function (h, i) {
+      var v = state.votes[h.dataset.id] || "sans avis";
+      return (i + 1) + ":" + h.dataset.name + "=" + v;
+    }).join(" | ");
+  }
+
+  function champResume() {
+    var parts = [];
+    var rang = 1;
+    state.order.oui.forEach(function (id) { parts.push(rang++ + ". " + names[id] + " (Oui)"); });
+    state.order.bof.forEach(function (id) { parts.push(rang++ + ". " + names[id] + " (Bof)"); });
+    var out = parts.length ? "Classement : " + parts.join(" | ") : "Classement : aucun";
+    if (state.mood) {
+      out += " Verdict : " + (state.mood === "hate"
+        ? "hâte d'y être"
+        : "pas idéal" + (state.reason ? " (" + state.reason.toLowerCase() + ")" : ""));
+    }
+    if (state.format) out += " Format : " + state.format;
+    var comment = document.getElementById("comment").value.trim();
+    if (comment) out += " Note : " + comment;
+    return out;
+  }
+
+  document.getElementById("send").addEventListener("click", function () {
+    var url = FORM + "?usp=pp_url" +
+      "&" + ENTRY.prenom + "=" + encodeURIComponent(document.getElementById("voter").value.trim()) +
+      "&" + ENTRY.votes + "=" + encodeURIComponent(champVotes()) +
+      "&" + ENTRY.resume + "=" + encodeURIComponent(champResume());
+    window.open(url, "_blank", "noopener");
+  });
+
+  houses.forEach(buildButtons);
+  renderRanks();
+  renderBallot();
+})();
+</script>
+</body>
+</html>
